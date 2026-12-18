@@ -1,33 +1,40 @@
 ---
 name: mnemos-okf
 description: >-
-  Local-first agent memory for the current project, served by the `mnemos` MCP
-  server (and the `mnemos` binary) over the project's OKF tree. Use in six
-  cases. (1) RECALL — the user references a decision, preference, fact, name,
-  value, file, endpoint, or convention that is NOT in the current conversation
-  and may have been stored before (phrasings like "as we decided", "the usual",
-  "that config", "remember when", "what was X", or any detail assumed-known but
-  absent): search memory with `mnemos.search`/`mnemos.context` BEFORE answering
-  from assumption. DEFAULT: if the user asks a project-specific factual question
-  (a value, name, path, decision, endpoint, convention) whose answer is not
-  already in this conversation, search memory FIRST — even with no cue phrase and
-  even if you think you already know. (2) CAPTURE — the user states something
-  durable worth keeping (a decision, preference, project fact, gotcha,
-  convention) or says "remember this / note that / save this": persist it with
-  `mnemos.remember`. (3) OKF — the user mentions OKF, "knowledge bundle", okfy,
-  validate/convert/structure knowledge for agents, or wants to list/browse the
-  knowledge tree. (4) RESTORE — a session starts on a project with mnemos
-  memory, or the user says "where were we", "resume", "continue", "what's the
-  current task": rebuild the working set from memory before doing anything
-  else. (5) TASK — the user requests work (implement, fix, add, refactor,
-  migrate…) or manages tasks ("todo", "mark done", "what's pending", "current
-  task"): track it as a Task document, not a loose note. (6) CONSOLIDATE — the
-  user says "consolidate", "clean up notes/memory", "process the inbox", or
-  "dedupe captures": turn raw captures into canonical knowledge. When unsure
-  whether something was memorized, search first.
+  Project memory through the mnemos MCP server (OKF tree). Use to RECALL stored
+  facts before answering a project question this conversation does not settle,
+  CAPTURE durable decisions, track work as TASKs, RESTORE context ("where were
+  we"), CONSOLIDATE notes, or handle OKF bundles. Full triggers in the body.
 ---
 
 # mnemos memory + OKF
+
+## When to use
+
+Local-first agent memory for the current project, served by the `mnemos` MCP
+server (and the `mnemos` binary) over the project's OKF tree. Use in six
+cases. (1) RECALL: the user references a decision, preference, fact, name,
+value, file, endpoint, or convention that is NOT in the current conversation
+and may have been stored before (phrasings like "as we decided", "the usual",
+"that config", "remember when", "what was X", or any detail assumed-known but
+absent): search memory with `mnemos.search`/`mnemos.context` BEFORE answering
+from assumption. DEFAULT: if the user asks a project-specific factual question
+(a value, name, path, decision, endpoint, convention) whose answer is not
+already in this conversation, search memory FIRST, even with no cue phrase and
+even if you think you already know. (2) CAPTURE: the user states something
+durable worth keeping (a decision, preference, project fact, gotcha,
+convention) or says "remember this / note that / save this": persist it with
+`mnemos.remember`. (3) OKF: the user mentions OKF, "knowledge bundle", okfy,
+validate/convert/structure knowledge for agents, or wants to list/browse the
+knowledge tree. (4) RESTORE: a session starts on a project with mnemos
+memory, or the user says "where were we", "resume", "continue", "what's the
+current task": rebuild the working set from memory before doing anything
+else. (5) TASK: the user requests work (implement, fix, add, refactor,
+migrate…) or manages tasks ("todo", "mark done", "what's pending", "current
+task"): track it as a Task document, not a loose note. (6) CONSOLIDATE: the
+user says "consolidate", "clean up notes/memory", "process the inbox", or
+"dedupe captures": turn raw captures into canonical knowledge. When unsure
+whether something was memorized, search first.
 
 This skill makes the agent *use* the project's mnemos memory at the right
 moments. The memory lives in the project's OKF tree and is served by the

@@ -6,6 +6,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- 2026-12-18: the `mnemos-okf` skill description is cut from 1,853 to 315
+  characters, so Claude Code lists it whole instead of truncating its TASK
+  trigger; the six trigger cases move, unchanged, to a "When to use" section of
+  the skill.
+
 ## [0.4.0] - 2026-10-26
 
 ### Added
